@@ -11,6 +11,14 @@ def get_random_word():
     """Selects a random word from the list."""
     return WORDS[rnd.randint(0, len(WORDS) - 1)]
 
+def get_valid_input():
+    """Gets a valid input from the user."""
+    while True:
+        guess = input("Guess a letter: ").strip().lower()
+        if len(guess) == 1 and guess.isalpha():
+            return guess
+        print("Please enter a single letter.")
+
 def display_game_state(mistakes, secret_word, guessed_letters):
     """Display the snowman stage for the current number of mistakes."""
     print(STAGES[mistakes])
@@ -33,10 +41,11 @@ def play_game():
 
     while mistakes < MAXIMUM_MISTAKES and not won:
         display_game_state(mistakes, secret_word, guessed_letters)
-        guess = input("Guess a letter: ").strip().lower()
+        guess = get_valid_input()
         print("You guessed:", guess)
         if guess in secret_word:
-            guessed_letters.append(guess)
+            if guess not in guessed_letters:
+                guessed_letters.append(guess)
             if all(char in guessed_letters for char in secret_word):
                 won = True
         else:
