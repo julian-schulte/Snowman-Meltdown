@@ -1,4 +1,5 @@
 import game_logic
 
 if __name__ == "__main__":
-    game_logic.play_game()
+    while True:
+        game_logic.play_game()
