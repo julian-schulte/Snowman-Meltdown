@@ -38,13 +38,26 @@ def get_random_word():
     """Selects a random word from the list."""
     return WORDS[random.randint(0, len(WORDS) - 1)]
 
+def display_game_state(mistakes, secret_word, guessed_letters):
+    """Display the snowman stage for the current number of mistakes."""
+    print(STAGES[mistakes])
+    display_word = ""
+    for letter in secret_word:
+        if letter in guessed_letters:
+            display_word += letter + " "
+        else:
+            display_word += "_ "
+    print(f"Word: {display_word} \n")
 
 def play_game():
     secret_word = get_random_word()
-    print("Welcome to Snowman Meltdown!")
-    print("Secret word selected: " + secret_word)  # for testing, later remove this line
+    guessed_letters = []
+    mistakes = 0
 
-    # TODO: Build your game loop here.
+    print("Welcome to Snowman Meltdown!")
+    # For now, display the initial game state.
+    display_game_state(mistakes, secret_word, guessed_letters)
+
     # For now, simply prompt the user once:
     guess = input("Guess a letter: ").lower()
     print("You guessed:", guess)
