@@ -1,0 +1,51 @@
+import random as rnd
+
+from ascii_art import STAGES
+
+# List of secret words
+WORDS = ["python", "git", "github", "snowman", "meltdown"]
+
+MAXIMUM_MISTAKES = len(STAGES) - 1
+
+def get_random_word():
+    """Selects a random word from the list."""
+    return WORDS[rnd.randint(0, len(WORDS) - 1)]
+
+def display_game_state(mistakes, secret_word, guessed_letters):
+    """Display the snowman stage for the current number of mistakes."""
+    print(STAGES[mistakes])
+    display_word = ""
+    for letter in secret_word:
+        if letter in guessed_letters:
+            display_word += letter + " "
+        else:
+            display_word += "_ "
+    print(f"Word: {display_word}\n")
+
+def play_game():
+    secret_word = get_random_word()
+    guessed_letters = []
+    wrong_guesses = []
+    mistakes = 0
+    won = False
+
+    print("Welcome to Snowman Meltdown!")
+
+    while mistakes < MAXIMUM_MISTAKES and not won:
+        display_game_state(mistakes, secret_word, guessed_letters)
+        guess = input("Guess a letter: ").strip().lower()
+        print("You guessed:", guess)
+        if guess in secret_word:
+            guessed_letters.append(guess)
+            if all(char in guessed_letters for char in secret_word):
+                won = True
+        else:
+            mistakes += 1
+            wrong_guesses.append(guess)
+
+    display_game_state(mistakes, secret_word, guessed_letters)
+    if won:
+        print("Congratulations, you saved the snowman!")
+    else:
+        print("Sorry, you lost the snowman!")
+        print(f"the secret word was: {secret_word}, you guessed: {wrong_guesses}")
